@@ -16,10 +16,8 @@ library(dplyr)
 library(ThemePark)
 
 
-# Define UI for application that draws a histogram
 ui <- fluidPage(
-  
-  # Application title
+
   titlePanel(
     title = div(
       "Sleep Data",
@@ -28,7 +26,6 @@ ui <- fluidPage(
     windowTitle = "Sleep Data"
   ),
   
-  # Sidebar with a slider input for number of bins 
   fluidRow(
     column(
       width = 3,
@@ -59,9 +56,6 @@ ui <- fluidPage(
       )
     ),
     
-    
-    
-    # Show a plot of the generated distribution
     column(
       width = 9,
       wellPanel(
@@ -83,9 +77,8 @@ ui <- fluidPage(
   )
 )
 
-# Define server logic required to draw a histogram
 server <- function(input, output) {
-  sleep <- read.csv("/Users/kaylafoht/Desktop/School/2026_Fall/DATA_824/Final/Sleep_health_and_lifestyle_dataset.csv")
+  sleep <- read.csv("https://raw.githubusercontent.com/kaylafoht-commits/DATA-824-FINAL-KF/refs/heads/main/Sleep_health_and_lifestyle_dataset.csv")
   sleep$BMI.Category[sleep$BMI.Category == "Normal Weight"] <- "Normal"
   filtered_sleep <- reactive({
     req(input$occupation) 
@@ -99,7 +92,6 @@ server <- function(input, output) {
   
   output$agePlot <- renderPlotly({
     
-    # draw the histogram with the specified number of bins
     p <- ggplot(data = filtered_sleep(), 
                 aes(x = Sleep.Duration, 
                     y = Age, 
@@ -173,8 +165,7 @@ server <- function(input, output) {
   
   output$physPlot <- renderPlotly({
     
-    
-    # draw the histogram with the specified number of bins
+  
     p <- ggplot(data = filtered_sleep(), aes(x = Sleep.Duration, 
                                              y = Physical.Activity.Level, 
                                              fill = BMI.Category,
@@ -198,7 +189,7 @@ server <- function(input, output) {
         plot.background = element_blank()
       )
     
-    # 2. Convert it to an interactive plot
+
     ggplotly(p, tooltip = "text") %>%
       layout(
         font = list(family = "Chalkboard SE, Comic Sans MS, sans-serif"),
@@ -210,8 +201,6 @@ server <- function(input, output) {
   
   output$stressPlot <- renderPlotly({
     
-    
-    # draw the histogram with the specified number of bins
     p <- ggplot(data = filtered_sleep(), aes(x = Sleep.Duration, 
                                              y = Stress.Level, 
                                              fill = BMI.Category,
@@ -235,7 +224,7 @@ server <- function(input, output) {
         plot.background = element_blank()
       )
     
-    # 2. Convert it to an interactive plot
+
     ggplotly(p, tooltip = "text") %>%
       layout(
         font = list(family = "Chalkboard SE, Comic Sans MS, sans-serif"),
